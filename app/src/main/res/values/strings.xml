@@ -1,3 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Habit_Builder</string>
+    <string name="app_name">Habit Builder Game</string>
+
+    <!-- Fragment Home -->
+    <string name="home_title">Daftar Habit</string>
+    <string name="add_habit">Tambah Habit</string>
+
+    <!-- Fragment Add Habit -->
+    <string name="habit_name_hint">Nama Habit</string>
+    <string name="habit_desc_hint">Deskripsi Habit</string>
+    <string name="add_habit_button">Tambah Habit</string>
+
+    <!-- Fragment Habit Detail -->
+    <string name="habit_detail_placeholder">Detail Habit Akan Muncul di Sini</string>
+    <string name="mark_done">Tandai Selesai</string>
+
+    <!-- Fragment Stats -->
+    <string name="stats_title">Statistik Habit</string>
+    <string name="total_points">Total Points: %1$d</string>
 </resources>

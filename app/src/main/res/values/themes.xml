@@ -1,9 +1,16 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Habit_Builder" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+
+    <!-- Tema utama aplikasi -->
+    <style name="Theme.Habit_Builder" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Warna utama -->
+        <item name="colorPrimary">@color/primaryColor</item>
+        <item name="colorPrimaryVariant">@color/primaryDarkColor</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <!-- Warna sekunder -->
+        <item name="colorSecondary">@color/accentColor</item>
+        <item name="colorOnSecondary">@android:color/black</item>
+        <!-- Background -->
+        <item name="android:windowBackground">@color/backgroundColor</item>
     </style>
 
-    <style name="Theme.Habit_Builder" parent="Base.Theme.Habit_Builder" />
 </resources>
