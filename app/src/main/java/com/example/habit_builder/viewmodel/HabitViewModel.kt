@@ -10,19 +10,25 @@ class HabitViewModel : ViewModel() {
     private val _habits = MutableLiveData<List<Habit>>(emptyList())
     val habits: LiveData<List<Habit>> get() = _habits
 
-    // Add new habit
     fun addHabit(habit: Habit) {
-        _habits.value = _habits.value.orEmpty() + habit
+        val currentList = _habits.value.orEmpty().toMutableList()
+        currentList.add(habit)
+        _habits.value = currentList.toList()
     }
 
-    // Mark habit as completed
-    fun markHabitCompleted(habitId: Int) {
-        _habits.value = _habits.value.orEmpty().map { habit ->
-            if (habit.id == habitId) habit.copy(isCompleted = true) else habit
+    fun markHabitCompleted(id: Int): Boolean {
+        val currentList = _habits.value.orEmpty().toMutableList()
+        val index = currentList.indexOfFirst { it.id == id }
+        if (index == -1) return false
+
+        val habit = currentList[index]
+        if (!habit.isCompleted) {
+            currentList[index] = habit.copy(isCompleted = true)
+            _habits.value = currentList.toList()
         }
+        return true
     }
 
-    // Total points
     fun getTotalPoints(): Int {
         return _habits.value.orEmpty().sumOf { it.points }
     }

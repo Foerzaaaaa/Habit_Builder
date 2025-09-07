@@ -34,11 +34,13 @@ class HomeFragment : Fragment() {
 
         habitAdapter = HabitAdapter(listOf()) { habit ->
             val bundle = Bundle().apply {
+                putInt("habitId", habit.id)               // wajib: kirim id
                 putString("habitName", habit.name)
                 putString("habitDescription", habit.description)
             }
             findNavController().navigate(R.id.action_homeFragment_to_habitDetailFragment, bundle)
         }
+
         recyclerView.adapter = habitAdapter
 
         fabAddHabit.setOnClickListener {

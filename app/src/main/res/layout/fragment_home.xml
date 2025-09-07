@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.HomeFragment">
 
     <!-- RecyclerView untuk daftar habit -->
@@ -14,19 +15,18 @@
         tools:listitem="@layout/item_habit" />
 
     <!-- Tombol tambah habit -->
-    <ImageButton
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add_habit"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_alignParentEnd="true"
         android:layout_margin="16dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:src="@android:drawable/ic_input_add"
         android:contentDescription="Tambah Habit"
-        android:scaleType="centerInside"
-        android:elevation="6dp"
-        android:padding="12dp"
+        android:src="@android:drawable/ic_input_add"
+        app:tint="@android:color/white"
+        app:backgroundTint="@color/primaryDarkColor"
         tools:ignore="HardcodedText" />
+
 
 </RelativeLayout>
