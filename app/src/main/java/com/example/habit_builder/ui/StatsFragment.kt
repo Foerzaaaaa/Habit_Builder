@@ -24,14 +24,15 @@ class StatsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val pointsText = view.findViewById<TextView>(R.id.tv_total_points)
-        fun updatePoints() {
-            pointsText.text = getString(R.string.total_points, habitViewModel.getTotalPoints())
-        }
-        updatePoints()
+        val tvPoints = view.findViewById<TextView>(R.id.tv_points)
+        val tvLevel = view.findViewById<TextView>(R.id.tv_level)
 
-        habitViewModel.habits.observe(viewLifecycleOwner) {
-            updatePoints()
+        habitViewModel.totalPoints.observe(viewLifecycleOwner) { points ->
+            tvPoints.text = "Total Points: $points"
+        }
+
+        habitViewModel.level.observe(viewLifecycleOwner) { lvl ->
+            tvLevel.text = "Level: $lvl"
         }
     }
 }

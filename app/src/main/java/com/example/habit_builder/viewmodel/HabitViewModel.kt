@@ -8,6 +8,11 @@ import com.example.habit_builder.data.Habit
 class HabitViewModel : ViewModel() {
 
     private val _habits = MutableLiveData<List<Habit>>(emptyList())
+    private val _totalPoints = MutableLiveData(0)
+    val totalPoints: LiveData<Int> = _totalPoints
+
+    private val _level = MutableLiveData(1)
+    val level: LiveData<Int> = _level
     val habits: LiveData<List<Habit>> get() = _habits
 
     fun addHabit(habit: Habit) {
@@ -29,11 +34,32 @@ class HabitViewModel : ViewModel() {
         if (!habit.isCompleted) {
             currentList[index] = habit.copy(isCompleted = true)
             _habits.value = currentList.toList()
+
+            val newPoints = (_totalPoints.value ?: 0) + 10
+            _totalPoints.value = newPoints
+
+            val currentLevel = _level.value ?: 1
+            if (newPoints >= currentLevel * 50) {
+                _level.value = currentLevel + 1
+            }
+
+            currentList.removeAt(index)
+            _habits.value = currentList.toList()
         }
         return true
     }
 
+
     fun getTotalPoints(): Int {
         return _habits.value.orEmpty().sumOf { it.points }
+    }
+
+    fun deleteHabit(habitId: Int) {
+        val currentList = _habits.value?.toMutableList() ?: return
+        val habitToRemove = currentList.find { it.id == habitId }
+        if (habitToRemove != null) {
+            currentList.remove(habitToRemove)
+            _habits.value = currentList
+        }
     }
 }
