@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.HomeFragment">
 
-    <!-- RecyclerView untuk daftar habit -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_habit_list"
         android:layout_width="match_parent"
@@ -14,7 +13,6 @@
         android:layout_above="@id/fab_add_habit"
         tools:listitem="@layout/item_habit" />
 
-    <!-- Tombol tambah habit -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add_habit"
         android:layout_width="wrap_content"
@@ -22,11 +20,17 @@
         android:layout_alignParentBottom="true"
         android:layout_alignParentEnd="true"
         android:layout_margin="16dp"
-        android:contentDescription="Tambah Habit"
+        android:contentDescription="@string/add_habit"
         android:src="@android:drawable/ic_input_add"
         app:tint="@android:color/white"
-        app:backgroundTint="@color/primaryDarkColor"
-        tools:ignore="HardcodedText" />
+        app:backgroundTint="@color/accentColor" />
 
-
+    <Button
+        android:id="@+id/btn_view_stats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="View Stats"
+        android:layout_margin="16dp"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true" />
 </RelativeLayout>

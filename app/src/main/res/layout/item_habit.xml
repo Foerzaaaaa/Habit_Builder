@@ -36,4 +36,12 @@
         android:layout_marginTop="8dp"
         android:background="@color/dividerColor" />
 
+    <TextView
+        android:id="@+id/tv_habit_points"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0 pts"
+        android:textSize="14sp"
+        android:textColor="@android:color/darker_gray"/>
+
 </LinearLayout>

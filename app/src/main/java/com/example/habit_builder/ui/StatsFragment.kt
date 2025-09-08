@@ -1,6 +1,5 @@
 package com.example.habit_builder.ui
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -22,11 +21,17 @@ class StatsFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_stats, container, false)
     }
 
-    @SuppressLint("SetTextI18n")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         val pointsText = view.findViewById<TextView>(R.id.tv_total_points)
-        pointsText.text = "Total Points: ${habitViewModel.getTotalPoints()}"
+        fun updatePoints() {
+            pointsText.text = getString(R.string.total_points, habitViewModel.getTotalPoints())
+        }
+        updatePoints()
+
+        habitViewModel.habits.observe(viewLifecycleOwner) {
+            updatePoints()
+        }
     }
 }

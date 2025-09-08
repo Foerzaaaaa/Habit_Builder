@@ -5,12 +5,11 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/homeFragment">
 
-    <!-- Home Fragment -->
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.habit_builder.ui.HomeFragment"
-        android:label="Home"
-        tools:layout="@layout/fragment_home" >
+        android:label="@string/home_title"
+        tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_homeFragment_to_addHabitFragment"
             app:destination="@id/addHabitFragment" />
@@ -22,43 +21,29 @@
             app:destination="@id/statsFragment" />
     </fragment>
 
-    <!-- Add Habit Fragment -->
     <fragment
         android:id="@+id/addHabitFragment"
         android:name="com.example.habit_builder.ui.AddHabitFragment"
-        android:label="Add Habit"
-        tools:layout="@layout/fragment_add_habit" >
-        <!-- Action to go back to HomeFragment after adding a habit -->
+        android:label="@string/add_habit"
+        tools:layout="@layout/fragment_add_habit">
         <action
             android:id="@+id/action_addHabitFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
     </fragment>
 
-    <!-- Habit Detail Fragment -->
     <fragment
         android:id="@+id/habitDetailFragment"
         android:name="com.example.habit_builder.ui.HabitDetailFragment"
-        android:label="Habit Detail"
-        tools:layout="@layout/fragment_habit_detail" >
-        <!-- Optional actions back to Home or Add Habit -->
-        <action
-            android:id="@+id/action_habitDetailFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
-        <action
-            android:id="@+id/action_habitDetailFragment_to_addHabitFragment"
-            app:destination="@id/addHabitFragment" />
+        android:label="@string/habit_detail_placeholder"
+        tools:layout="@layout/fragment_habit_detail">
+        <argument
+            android:name="habitId"
+            app:argType="integer" />
     </fragment>
 
-    <!-- Stats Fragment -->
     <fragment
         android:id="@+id/statsFragment"
         android:name="com.example.habit_builder.ui.StatsFragment"
-        android:label="Stats"
-        tools:layout="@layout/fragment_stats" >
-        <!-- Optional action back to HomeFragment -->
-        <action
-            android:id="@+id/action_statsFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
-    </fragment>
-
+        android:label="@string/stats_title"
+        tools:layout="@layout/fragment_stats" />
 </navigation>

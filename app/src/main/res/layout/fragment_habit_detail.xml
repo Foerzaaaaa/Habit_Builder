@@ -11,6 +11,7 @@
         android:id="@+id/tv_habit_detail"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@android:color/black"
         android:text="@string/habit_detail_placeholder"
         android:textSize="18sp" />
 

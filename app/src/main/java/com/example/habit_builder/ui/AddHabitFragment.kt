@@ -13,7 +13,6 @@ import com.example.habit_builder.R
 import com.example.habit_builder.data.Habit
 import com.example.habit_builder.viewmodel.HabitViewModel
 
-
 class AddHabitFragment : Fragment() {
 
     private val habitViewModel: HabitViewModel by activityViewModels()
@@ -28,17 +27,16 @@ class AddHabitFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val nameInput = view.findViewById<EditText>(R.id.et_habit_name)
-        val descInput = view.findViewById<EditText>(R.id.et_habit_desc)
+        val nameField = view.findViewById<EditText>(R.id.et_habit_name)
+        val descField = view.findViewById<EditText>(R.id.et_habit_desc)
         val addButton = view.findViewById<Button>(R.id.btn_add_habit)
 
         addButton.setOnClickListener {
-            val name = nameInput.text.toString()
-            val desc = descInput.text.toString()
-
+            val name = nameField.text.toString().trim()
+            val desc = descField.text.toString().trim()
             if (name.isNotEmpty()) {
                 val habit = Habit(
-                    id = (0..1000).random(),
+                    id = (0..1_000_000).random(),
                     name = name,
                     description = desc,
                     isCompleted = false,
@@ -46,6 +44,8 @@ class AddHabitFragment : Fragment() {
                 )
                 habitViewModel.addHabit(habit)
                 findNavController().navigate(R.id.action_addHabitFragment_to_homeFragment)
+            } else {
+                nameField.error = getString(R.string.habit_name_hint)
             }
         }
     }

@@ -16,6 +16,7 @@ class HabitAdapter(
     inner class HabitViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val nameText: TextView = itemView.findViewById(R.id.tv_habit_name)
         val descText: TextView = itemView.findViewById(R.id.tv_habit_desc)
+        val pointsText: TextView = itemView.findViewById(R.id.tv_habit_points)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HabitViewHolder {
@@ -28,9 +29,8 @@ class HabitAdapter(
         val habit = habitList[position]
         holder.nameText.text = habit.name
         holder.descText.text = habit.description
-        holder.itemView.setOnClickListener {
-            onHabitClick(habit)
-        }
+        holder.pointsText.text = "${habit.points} pts"
+        holder.itemView.setOnClickListener { onHabitClick(habit) }
     }
 
     override fun getItemCount(): Int = habitList.size

@@ -16,6 +16,10 @@ class HabitViewModel : ViewModel() {
         _habits.value = currentList.toList()
     }
 
+    fun getHabitById(id: Int): Habit? {
+        return _habits.value?.firstOrNull { it.id == id }
+    }
+
     fun markHabitCompleted(id: Int): Boolean {
         val currentList = _habits.value.orEmpty().toMutableList()
         val index = currentList.indexOfFirst { it.id == id }
